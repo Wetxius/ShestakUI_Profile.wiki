@@ -2,3 +2,4 @@
 * [Fonts](https://github.com/Wetxius/ShestakUI_Profile/wiki/Font)
 * [Unitframe](https://github.com/Wetxius/ShestakUI_Profile/wiki/Unitframe)
 * [Positions](https://github.com/Wetxius/ShestakUI_Profile/wiki/Positions)
+* [Filger](https://github.com/Wetxius/ShestakUI_Profile/wiki/Filger)
