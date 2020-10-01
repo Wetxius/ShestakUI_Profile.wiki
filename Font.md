@@ -1,4 +1,6 @@
 ### Change UI fonts ([ShestakUI/Config/Fonts.lua](https://github.com/Shestak/ShestakUI/blob/master/ShestakUI/Config/Fonts.lua))
+Our default Pixel font is [Bitmap](https://en.wikipedia.org/wiki/Computer_font#Bitmap_fonts). It's look perfect only the height a multiple of 8 (8, 16, 24, 32, etc), if you set it to 12 it will look ugly. Keep this in mind.  
+Note: use "MONOCHROMEOUTLINE" only for pixel font. For normal font, instead of it use "OUTLINE".
 ```
 C["font"].stats_font = C.media.normal_font
 C["font"].stats_font_style = "OUTLINE"
