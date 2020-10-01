@@ -4,4 +4,6 @@
 * [Unitframes](https://github.com/Wetxius/ShestakUI_Profile/wiki/Unitframe)
 * [Filger](https://github.com/Wetxius/ShestakUI_Profile/wiki/Filger)
 * [Chat](https://github.com/Wetxius/ShestakUI_Profile/wiki/Chat)
-* [Other](https://github.com/Wetxius/ShestakUI_Profile/wiki/Other)
+* [Other](https://github.com/Wetxius/ShestakUI_Profile/wiki/Other)   
+
+Take the code from the category you like and add to your profile.
