@@ -1,4 +1,4 @@
-### Horizontal Experience and Reputation bars
+### Horizontal Experience and Reputation bars [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/761222135200088094/WoWScrnShot_100120_164143.jpg)
 ```
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -20,7 +20,9 @@ frame:SetScript("OnEvent", function()
 	end
 end)
 ```
-### Change raid layout depend of class
+### Change raid layout depend of class. 
+
+I set Heal layout for paladin and DPS for others classes here, you can edit with your preferences.
 ```
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("VARIABLES_LOADED")
