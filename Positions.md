@@ -1,4 +1,4 @@
-### Change UI elements positions (ShestakUI/Config/Positions.lua)
+### Change UI elements positions ([ShestakUI/Config/Positions.lua](https://github.com/Shestak/ShestakUI/blob/master/ShestakUI/Config/Positions.lua))
 ```
 C["position"].raid_cooldown = {"TOPLEFT", UIParent, "TOPLEFT", 300, -14}
 C["position"].bag = {"BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -21, 20}
