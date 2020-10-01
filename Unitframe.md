@@ -1,4 +1,3 @@
-# Examples of custom code
 ### Horizontal Experience and Reputation bars
 ```
 local frame = CreateFrame("Frame")
