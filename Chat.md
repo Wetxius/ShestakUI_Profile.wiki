@@ -1,4 +1,4 @@
-### Set chat font size for all tabs
+### Hard-set chat size for all existing windows
 ```
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
