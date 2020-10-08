@@ -1,5 +1,5 @@
-### Hard-set chat size for all existing windows
-```
+#### Hard-set chat size for all existing windows
+```lua
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function()
