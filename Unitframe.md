@@ -34,4 +34,29 @@ frame:SetScript("OnEvent", function()
 		ShestakUISettings.RaidLayout = "DPS"
 	end
 end)
+```  
+#### Portraits on health. [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/766689463610245150/WoWScrnShot_101620_184854.jpg) 
+```lua
+C.unitframe.portrait_enable = true
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function()
+    local healthTex = oUF_Player_Health:GetStatusBarTexture()
+    oUF_Player_Portrait:ClearAllPoints()
+    oUF_Player_Portrait:SetPoint("TOPLEFT", healthTex, "TOPLEFT", 0, 0)
+    oUF_Player_Portrait:SetPoint("BOTTOMRIGHT", healthTex, "BOTTOMRIGHT", 0, 1)
+    oUF_Player_Portrait:SetFrameLevel(oUF_Player_Health:GetFrameLevel())
+    oUF_Player_Portrait.backdrop:Hide()
+    oUF_Player_Portrait:SetAlpha(0.5)
+
+    local healthTex = oUF_Target_Health:GetStatusBarTexture()
+    oUF_Target_Portrait:ClearAllPoints()
+    oUF_Target_Portrait:SetPoint("TOPLEFT", healthTex, "TOPLEFT", 0, 0)
+    oUF_Target_Portrait:SetPoint("BOTTOMRIGHT", healthTex, "BOTTOMRIGHT", 0, 1)
+    oUF_Target_Portrait:SetFrameLevel(oUF_Target_Health:GetFrameLevel())
+    oUF_Target_Portrait.backdrop:Hide()
+    oUF_Target_Portrait:SetAlpha(0.5)
+
+    T_DE_BUFF_BAR_Anchor:SetPoint(C.position.filger.target_bar[1], C.position.filger.target_bar[2], C.position.filger.target_bar[3], C.position.filger.target_bar[4], C.position.filger.target_bar[5])
+end)
 ```
