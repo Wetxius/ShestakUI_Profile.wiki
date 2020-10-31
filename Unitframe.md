@@ -59,4 +59,24 @@ frame:SetScript("OnEvent", function()
 
     T_DE_BUFF_BAR_Anchor:SetPoint(C.position.filger.target_bar[1], C.position.filger.target_bar[2], C.position.filger.target_bar[3], C.position.filger.target_bar[4], C.position.filger.target_bar[5])
 end)
+```  
+#### Show target on cast bar for your spells.
+```lua
+local CastSent = function (self, event, unit, target, castID, spellID)
+	local castbar = self.Castbar
+	castbar.curTarget = (target and target ~= "") and target or nil
+end
+
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	if unit == "player" then
+		self:RegisterEvent('UNIT_SPELLCAST_SENT', CastSent, true)
+		hooksecurefunc(self.Castbar, "PostCastStart", function(Castbar)
+			if Castbar.curTarget then
+				Castbar.Text:SetText(Castbar.Text:GetText().." > "..Castbar.curTarget)
+			end
+		end)
+	end
+	oldfunction(self, unit)
+end
 ```
