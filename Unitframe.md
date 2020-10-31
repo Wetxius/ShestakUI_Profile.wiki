@@ -80,3 +80,19 @@ T.PostCreateUnitFrames = function(self, unit)
 	oldfunction(self, unit)
 end
 ```
+#### Change size for castbars.
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	if unit == "player" then
+		local width, height = 258, 16
+		self.Castbar:SetSize(width, height)
+		self.Castbar.Button:SetSize(height + 4, height + 4)
+	elseif unit == "target" then
+		local width, height = 258, 16
+		self.Castbar:SetSize(width, height)
+		self.Castbar.Button:SetSize(height + 4, height + 4)
+	end
+	oldfunction(self, unit)
+end
+```
