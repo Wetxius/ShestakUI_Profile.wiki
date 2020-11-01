@@ -96,3 +96,14 @@ T.PostCreateUnitFrames = function(self, unit)
 	oldfunction(self, unit)
 end
 ```
+#### Hide Player power bar
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	if unit == "player" then
+		self.Power:SetAlpha(0)
+		self.Health:SetHeight(self.Health:GetHeight() + self.Power:GetHeight() + 1)
+	end
+	oldfunction(self, unit)
+end
+```
