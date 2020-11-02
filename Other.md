@@ -16,3 +16,13 @@ frame:SetScript("OnEvent", function()
 	SetCVar("lootUnderMouse", 1)
 end)
 ```
+#### Move gold datatext left from location [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/772864538407338014/WoWScrnShot_110220_194642.jpg)
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:SetScript("OnEvent", function()
+	LP_Gold:ClearAllPoints()
+	LP_Gold:SetPoint("RIGHT", LP_Location, "LEFT", -3, 0)
+	LP_Gold:SetParent(LP_Location)
+end)
+```
