@@ -26,3 +26,12 @@ frame:SetScript("OnEvent", function()
 	LP_Gold:SetParent(LP_Location)
 end)
 ```
+#### Wide minimap
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function()
+    MinimapAnchor:SetSize(C.minimap.size * 1.4, C.minimap.size)
+    Minimap:SetSize(MinimapAnchor:GetWidth(), MinimapAnchor:GetWidth())
+end)
+```
