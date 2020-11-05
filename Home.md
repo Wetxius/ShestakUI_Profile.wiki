@@ -11,4 +11,4 @@
 
 ### How-to use (2 way)
 1. Take the code from the category you like and add to your profile inside ShestakUI_Profile/Profiles.lua.
-2. Take the code and add in-game GUI [(Screenshot)](https://discordapp.com/channels/476450334089412638/476450334089412640/773868211195478027)
+2. Take the code and add in-game GUI [(Screenshot)](https://cdn.discordapp.com/attachments/476450334089412640/773868211296010260/WoWScrnShot_110520_141223.jpg)
