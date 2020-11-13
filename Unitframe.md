@@ -26,8 +26,8 @@ end)
 
 #### Change raid layout depend of class. 
 
-I set Heal layout for paladin and DPS for others classes here, you can edit with your preferences.
 <details>
+I set Heal layout for paladin and DPS for others classes here, you can edit with your preferences.
 
 ```lua
 local frame = CreateFrame("Frame")
