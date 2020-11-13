@@ -1,4 +1,6 @@
 #### Horizontal Experience and Reputation bars [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/761222135200088094/WoWScrnShot_100120_164143.jpg)
+<details>
+
 ```lua
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -20,9 +22,13 @@ frame:SetScript("OnEvent", function()
 	end
 end)
 ```
+</details>
+
 #### Change raid layout depend of class. 
 
 I set Heal layout for paladin and DPS for others classes here, you can edit with your preferences.
+<details>
+
 ```lua
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("VARIABLES_LOADED")
@@ -35,7 +41,11 @@ frame:SetScript("OnEvent", function()
 	end
 end)
 ```  
+</details>
+
 #### Portraits on health. [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/766689463610245150/WoWScrnShot_101620_184854.jpg) 
+<details>
+
 ```lua
 C.unitframe.portrait_enable = true
 local frame = CreateFrame("Frame")
@@ -60,7 +70,11 @@ frame:SetScript("OnEvent", function()
     T_DE_BUFF_BAR_Anchor:SetPoint(C.position.filger.target_bar[1], C.position.filger.target_bar[2], C.position.filger.target_bar[3], C.position.filger.target_bar[4], C.position.filger.target_bar[5])
 end)
 ```  
+</details>
+
 #### Show target on cast bar for your spells.
+<details>
+
 ```lua
 local CastSent = function (self, event, unit, target, castID, spellID)
 	local castbar = self.Castbar
@@ -80,7 +94,11 @@ T.PostCreateUnitFrames = function(self, unit)
 	oldfunction(self, unit)
 end
 ```
+</details>
+
 #### Change size for castbars.
+<details>
+
 ```lua
 local oldfunction = T.PostCreateUnitFrames or function() end
 T.PostCreateUnitFrames = function(self, unit)
@@ -96,7 +114,11 @@ T.PostCreateUnitFrames = function(self, unit)
 	oldfunction(self, unit)
 end
 ```
+</details>
+
 #### Hide Player power bar
+<details>
+
 ```lua
 local oldfunction = T.PostCreateUnitFrames or function() end
 T.PostCreateUnitFrames = function(self, unit)
@@ -107,3 +129,4 @@ T.PostCreateUnitFrames = function(self, unit)
 	oldfunction(self, unit)
 end
 ```
+</details>
