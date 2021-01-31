@@ -130,3 +130,19 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Hide Leader/Assistant and Role icons on player frame
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	if unit == "player" then
+		self.LeaderIndicator:SetAlpha(0)
+		self.AssistantIndicator:SetAlpha(0)
+		self.GroupRoleIndicator:SetAlpha(0)
+	end
+	oldfunction(self, unit)
+end
+```
+</details>
