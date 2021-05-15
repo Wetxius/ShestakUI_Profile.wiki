@@ -1,3 +1,38 @@
+#### Target glow for raidframe [(Screenshot)](http://i.prntscr.com/nibW_KMZTCuLeH0kHtknUg.jpg)
+<details>
+
+```lua
+local function UpdateSelectedBorder(self)
+	if UnitIsUnit(self.unit, "target") then
+		self.Glow:Show()
+	else
+		self.Glow:Hide()
+	end
+end
+
+local oldfunction = T.PostCreateHealRaidFrames or function() end
+T.PostCreateHealRaidFrames = function(self, unit)
+	if self:GetAttribute("unitsuffix") ~= "target" then
+		self.Glow = CreateFrame("Frame", nil, self, "BackdropTemplate")
+		self.Glow:SetBackdrop({edgeFile = [[Interface\AddOns\ShestakUI\Media\Textures\Glow.tga]], edgeSize = 3})
+		self.Glow:SetPoint("TOPLEFT", -5, 5)
+		self.Glow:SetPoint("BOTTOMRIGHT", 5, -5)
+		self.Glow:SetBackdropBorderColor(1, 1, 1)
+		self.Glow:SetFrameLevel(0)
+		self.Glow:Hide()
+
+		self.Glow:RegisterEvent("PLAYER_TARGET_CHANGED")
+		self.Glow:RegisterEvent("GROUP_ROSTER_UPDATE")
+		self.Glow:SetScript("OnEvent", function()
+			UpdateSelectedBorder(self)
+		end)
+	end
+
+	oldfunction(self, unit)
+end
+```
+</details>
+
 #### Horizontal Experience and Reputation bars [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/761222135200088094/WoWScrnShot_100120_164143.jpg)
 <details>
 
