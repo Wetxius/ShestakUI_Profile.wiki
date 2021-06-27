@@ -17,3 +17,9 @@ frame:SetScript("OnEvent", function()
 	ChatBubbleFont:SetFont(C.media.normal_font, 13)
 end)
 ```
+
+#### Change Blizzard name NPC font
+Use your font path 
+```lua
+UNIT_NAME_FONT = [[Interface\AddOns\Media_ShestakUI\Media\Fonts\Pepsi.otf]]
+```
