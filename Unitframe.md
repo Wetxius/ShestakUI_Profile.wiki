@@ -181,6 +181,20 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+#### Hide mana/power bar on frame like focus and target of target
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "focus" or unit == "targettarget" then
+        self.Power:SetAlpha(0)
+        self.Health:SetHeight(self.Health:GetHeight() + self.Power:GetHeight() + 1)
+    end
+    oldfunction(self, unit)
+end
+```
+</details>
 
 #### Completely hide player and target castbar
 <details>
