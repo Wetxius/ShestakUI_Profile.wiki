@@ -181,6 +181,7 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
 #### Hide mana/power bar on frame like focus and target of target
 <details>
 
