@@ -222,3 +222,20 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Player debuff under the player buff on the top right corner of the screen
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "player" then
+        self.Debuffs:ClearAllPoints()
+        self.Debuffs:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -21, -41)
+        self.Debuffs.SetPoint = T.dummy
+        self.Debuffs:SetHeight(60)
+    end
+    oldfunction(self, unit)
+end
+```
+</details>
