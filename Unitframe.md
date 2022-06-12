@@ -181,3 +181,29 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Completely hide player and target castbar
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "focustarget" then
+        self:SetAlpha(0)
+        self:ClearAllPoints()
+        self:SetPoint("TOP", UIParent, "TOP", 0, 300)
+    end
+    oldfunction(self, unit)
+end
+
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "player" or unit == "target" then
+        self.Castbar:SetAlpha(0)
+        self.Castbar:ClearAllPoints()
+        self.Castbar:SetPoint("TOP", UIParent, "TOP", 0, 300)
+    end
+    oldfunction(self, unit)
+end
+```
+</details>
