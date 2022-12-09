@@ -239,3 +239,16 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Hide focus cast icon
+<details>
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "focus" then
+        self.Castbar.Button:SetAlpha(0)
+    end
+    oldfunction(self, unit)
+end
+```
+</details>
