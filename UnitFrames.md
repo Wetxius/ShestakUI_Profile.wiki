@@ -1,4 +1,4 @@
-#### Target glow for raidframe [(Screenshot)](http://i.prntscr.com/nibW_KMZTCuLeH0kHtknUg.jpg)
+#### Target glow for raidframe
 <details>
 
 ```lua
