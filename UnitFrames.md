@@ -242,6 +242,7 @@ end
 
 #### Hide focus cast icon
 <details>
+
 ```lua
 local oldfunction = T.PostCreateUnitFrames or function() end
 T.PostCreateUnitFrames = function(self, unit)
