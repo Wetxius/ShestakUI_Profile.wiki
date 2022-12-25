@@ -238,3 +238,62 @@ frame:SetScript("OnEvent", function()
 end)
 ```
 </details>
+
+#### Short health and power for player [(Screenshot)](https://user-images.githubusercontent.com/1249672/209471120-06ee9081-82aa-4321-b8d5-8d832eda222d.png)
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	hooksecurefunc(self.Health, "PostUpdate", function(health, unit, min, max)
+		if unit ~= "player" then return end
+		if min ~= max then
+			if not C.unitframe.show_total_value then
+				if C.unitframe.color_value == true then
+					health.value:SetFormattedText("%s - %d%%", T.ShortValue(min), floor(min / max * 100))
+					local r, g, b = T.oUF:ColorGradient(min, max, 0.69, 0.31, 0.31, 0.65, 0.63, 0.35, 0.33, 0.59, 0.33)
+					health.value:SetTextColor(r, g, b)
+				else
+					health.value:SetFormattedText("%s - %d%%", T.ShortValue(min), floor(min / max * 100))
+					health.value:SetTextColor(1, 1, 1)
+				end
+			end
+		else
+			if C.unitframe.color_value == true then
+				health.value:SetText(T.ShortValue(max))
+				health.value:SetTextColor(0.33, 0.59, 0.33)
+			else
+				health.value:SetText(T.ShortValue(max))
+				health.value:SetTextColor(1, 1, 1)
+			end
+		end
+	end)
+
+	hooksecurefunc(self.Power, "PostUpdate", function(power, unit, cur, _, max)
+		if unit ~= "player" then return end
+		local pType, pToken = UnitPowerType(unit)
+		if cur ~= max then
+			if pType == 0 and pToken ~= "POWER_TYPE_DINO_SONIC" then
+				if not C.unitframe.show_total_value then
+					if C.unitframe.color_value == true then
+						power.value:SetFormattedText("%s - %d%%", T.ShortValue(max - (max - cur)), floor(cur / max * 100))
+					else
+						power.value:SetFormattedText("%s - %d%%", T.ShortValue(max - (max - cur)), floor(cur / max * 100))
+						power.value:SetTextColor(1, 1, 1)
+					end
+				end
+			end
+		else
+			if C.unitframe.color_value == true then
+				power.value:SetText(T.ShortValue(cur))
+			else
+				power.value:SetText(T.ShortValue(cur))
+				power.value:SetTextColor(1, 1, 1)
+			end
+		end
+	end)
+
+	oldfunction(self, unit)
+end
+```
+</details>
