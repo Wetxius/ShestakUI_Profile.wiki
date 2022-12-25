@@ -224,3 +224,17 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Show drinking as raid buff [(Screenshot)](https://user-images.githubusercontent.com/1249672/209460671-04887c13-c095-4097-aaa5-50bb8f23f911.png)
+<details>
+
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function()
+	tinsert(T.RaidBuffs["ALL"], {308433, "RIGHT", {0, 0.5, 1}, true})	-- Food & Drink
+	tinsert(T.RaidBuffs["ALL"], {118358, "RIGHT", {0, 0.5, 1}, true})	-- Drink
+	tinsert(T.RaidBuffs["ALL"], {167152, "RIGHT", {0, 0.5, 1}, true})	-- Refreshment [Mage Food]
+end)
+```
+</details>
