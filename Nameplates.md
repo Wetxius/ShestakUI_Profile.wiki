@@ -12,3 +12,35 @@ T.PostCreateNameplates = function(self, unit)
     oldfunction(self, unit)
 end
 ```
+
+#### Auras in the middle on nameplates [(Screenshot)](https://user-images.githubusercontent.com/1249672/210262637-3f97a13a-cf1f-4fcb-9da0-4491a6690ebe.png)
+
+<details>
+
+```lua
+local oldfunction = T.PostCreateNameplates or function() end
+T.PostCreateNameplates = function(self, unit)
+	if C.nameplate.track_debuffs == true or C.nameplate.track_buffs == true then
+		self.Auras:SetSize(C.nameplate.width * T.noscalemult, C.nameplate.auras_size)
+
+		local function SetPosition(element)
+			local num = #element.sortedBuffs + #element.sortedDebuffs
+			local size = element.width or element.size
+
+			for i = 1, num do
+				local button = element[i]
+				if not button then break end
+
+				if i == 1 then
+					button:SetPoint("CENTER", -(((size + element.spacing) * (num - 1)) / 2), 0)
+				else
+					button:SetPoint("LEFT", element[i-1], "RIGHT", element.spacing, 0)
+				end
+			end
+		end
+		self.Auras.SetPosition = SetPosition
+	end
+	oldfunction(self, unit)
+end
+```
+</details>
