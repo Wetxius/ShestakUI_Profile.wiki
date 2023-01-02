@@ -44,3 +44,20 @@ T.PostCreateNameplates = function(self, unit)
 end
 ```
 </details>
+
+#### Auras in the form of a rectangle. [(Screenshot)](https://user-images.githubusercontent.com/1249672/210262799-07352546-87b1-4815-a759-2a12db8f8f7d.png)
+
+<details>
+
+```lua
+local oldfunction = T.PostCreateNameplates or function() end
+T.PostCreateNameplates = function(self, unit)
+	if C.nameplate.track_debuffs == true or C.nameplate.track_buffs == true then
+		self.Auras.width = C.nameplate.auras_size * T.noscalemult - 3
+		self.Auras.height = C.nameplate.auras_size / 1.4 * T.noscalemult - 3
+
+	end
+	oldfunction(self, unit)
+end
+```
+</details>
