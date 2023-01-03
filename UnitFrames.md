@@ -297,3 +297,37 @@ T.PostCreateUnitFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Show mana only for healer [(Screenshot)](https://user-images.githubusercontent.com/1249672/210347737-c89ea58b-6384-47ff-8f33-675ee0d3db48.png)
+<details>
+
+```lua
+local oldfunction = T.PostCreateHealRaidFrames or function() end
+T.PostCreateHealRaidFrames = function(self, unit)
+	local suffix = self:GetAttribute("unitsuffix")
+	if not (suffix == "pet" or (suffix == "target" and unit ~= "tank")) then
+		local frame = CreateFrame("Frame")
+		frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+		frame:RegisterEvent("GROUP_ROSTER_UPDATE")
+		frame:SetScript("OnEvent", function()
+			local role = UnitGroupRolesAssigned(self.unit)
+			if role == "HEALER" then
+				self.Power:SetAlpha(1)
+				if unit == "party" then
+					self.Health:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 0, C.raidframe.heal_party_power_height > 0 and C.raidframe.heal_party_power_height + 1 or 0)
+					self.Health:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", 0, C.raidframe.heal_party_power_height > 0 and C.raidframe.heal_party_power_height + 1 or 0)
+				else
+					self.Health:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 0, C.raidframe.heal_raid_power_height > 0 and C.raidframe.heal_raid_power_height + 1 or 0)
+					self.Health:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", 0, C.raidframe.heal_raid_power_height > 0 and C.raidframe.heal_raid_power_height + 1 or 0)
+				end
+			else
+				self.Power:SetAlpha(0)
+				self.Health:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 0, 0)
+				self.Health:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", 0, 0)
+			end
+		end)
+	end
+	oldfunction(self, unit)
+end
+```
+</details>
