@@ -92,8 +92,9 @@ T.PostCreateUnitFrames = function(self, unit)
 	if unit == "player" then
 		self:RegisterEvent('UNIT_SPELLCAST_SENT', CastSent, true)
 		hooksecurefunc(self.Castbar, "PostCastStart", function(Castbar)
-			if Castbar.curTarget then
-				Castbar.Text:SetText(Castbar.Text:GetText().." > "..Castbar.curTarget)
+			local text = Castbar.Text:GetText()
+			if text and Castbar.curTarget then
+				Castbar.Text:SetText(text.." > "..Castbar.curTarget)
 			end
 		end)
 	end
