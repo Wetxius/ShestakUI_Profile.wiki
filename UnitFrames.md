@@ -332,3 +332,37 @@ T.PostCreateHealRaidFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Focus cast as bar [(Screenshot)](https://user-images.githubusercontent.com/1249672/225913845-bffcc07e-4712-435b-8707-592090c57193.png)
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "focus" then
+		self.Castbar:ClearAllPoints()
+		self.Castbar:SetPoint("TOP", self.Castbar.Icon, "BOTTOM", 0, -7)
+		self.Castbar:SetWidth(C.unitframe.castbar_width - 40)
+		self.Castbar:SetHeight(C.unitframe.castbar_height)
+
+		self.Castbar.Button:SetSize(self.Castbar:GetHeight() + 8, self.Castbar:GetHeight() + 8)
+
+		self.Castbar.Time:ClearAllPoints()
+		self.Castbar.Time:SetPoint("RIGHT", self.Castbar, "RIGHT", -2, 0)
+		self.Castbar.Time:SetFont(C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style)
+
+		self.Castbar.Time2:ClearAllPoints()
+		self.Castbar.Time2:SetPoint("RIGHT", self.Castbar.Time, "LEFT", -2, 0)
+		self.Castbar.Time2:SetFont(C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style)
+
+		self.Castbar.Text = T.SetFontString(self.Castbar, C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style)
+		self.Castbar.Text:SetPoint("LEFT", self.Castbar, "LEFT", 2, 0)
+		self.Castbar.Text:SetTextColor(1, 1, 1)
+		self.Castbar.Text:SetJustifyH("LEFT")
+		self.Castbar.Text:SetWordWrap(false)
+		self.Castbar.Text:SetWidth(self.Castbar:GetWidth() - 50)
+    end
+    oldfunction(self, unit)
+end
+```
+</details>
