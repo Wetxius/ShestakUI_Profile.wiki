@@ -345,7 +345,7 @@ T.PostCreateUnitFrames = function(self, unit)
 		self.Castbar:SetWidth(C.unitframe.castbar_width - 40)
 		self.Castbar:SetHeight(C.unitframe.castbar_height)
 
-		self.Castbar.Button:SetSize(self.Castbar:GetHeight() + 8, self.Castbar:GetHeight() + 8)
+		self.Castbar.Button:SetSize(self.Castbar:GetHeight() + 20, self.Castbar:GetHeight() + 20)
 
 		self.Castbar.Time:ClearAllPoints()
 		self.Castbar.Time:SetPoint("RIGHT", self.Castbar, "RIGHT", -2, 0)
