@@ -26,3 +26,8 @@ frame:SetScript("OnEvent", function()
     Minimap:SetSize(MinimapAnchor:GetWidth(), MinimapAnchor:GetWidth())
 end)
 ```
+
+#### Change size of chat bubbles
+```lua
+C.skins.bubbles_offset = 10
+```
