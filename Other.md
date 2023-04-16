@@ -31,3 +31,14 @@ end)
 ```lua
 C.skins.bubbles_offset = 10
 ```
+#### Hide Vigor bar
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:SetScript("OnEvent", function()
+    local frame = VigotBar or VigorBar
+    if frame then
+        frame:Kill()
+    end
+end)
+```
