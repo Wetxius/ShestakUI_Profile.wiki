@@ -12,4 +12,4 @@
 
 ### How-to use (2 way)
 1. Take the code from the category you like and add to your profile inside ShestakUI_Profile/Profiles.lua.
-2. Take the code and add in-game GUI:  General => 2nd page => Expert mode [(Screenshot)](https://user-images.githubusercontent.com/1249672/182022020-3ea70b11-67fd-4bcb-9639-2ed1612c5462.jpg#center)
+2. Take the code and add in-game GUI:  General => 2nd page => Expert mode [(Screenshot)](https://user-images.githubusercontent.com/1249672/233283319-775428ea-26bd-4131-a2d5-f4403c278458.png#center)
