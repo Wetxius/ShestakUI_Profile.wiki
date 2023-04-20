@@ -12,6 +12,28 @@ T.PostCreateNameplates = function(self, unit)
     oldfunction(self, unit)
 end
 ```
+Second variant to show red color of casting on you
+<details>
+
+```lua
+C.nameplate.show_castbar_name = true
+local oldfunction = T.PostCreateNameplates or function() end
+T.PostCreateNameplates = function(self, unit)
+	hooksecurefunc(self.Castbar, "PostCastStart", function(Castbar, unit)
+		local target = UnitName(unit.."target")
+		if target and target ~= "" then
+			Castbar.Text:SetText("> "..target)
+			if target == T.name then
+				Castbar.Text:SetTextColor(0.8, 0.2, 0.2)
+			else
+				Castbar.Text:SetTextColor(1, 1, 1)
+			end
+		end
+	end)
+	oldfunction(self, unit)
+end
+```
+</details>
 
 #### Auras in the middle on nameplates [(Screenshot)](https://user-images.githubusercontent.com/1249672/210262637-3f97a13a-cf1f-4fcb-9da0-4491a6690ebe.png)
 
