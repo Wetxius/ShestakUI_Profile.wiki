@@ -28,6 +28,8 @@ end)
 ```
 
 #### Change size of chat bubbles
+Default value is 2, for 10 is minimal backdrop.
+
 ```lua
 C.skins.bubbles_offset = 10
 ```
