@@ -1,3 +1,4 @@
+# Contents
 * [Settings](https://github.com/Wetxius/ShestakUI_Profile/wiki/Settings)
 * [Fonts](https://github.com/Wetxius/ShestakUI_Profile/wiki/Font)
 * [Positions](https://github.com/Wetxius/ShestakUI_Profile/wiki/Positions)
