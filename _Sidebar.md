@@ -1,8 +1,8 @@
-# Settings
+## Settings
 * [Settings](https://github.com/Wetxius/ShestakUI_Profile/wiki/Settings)
 * [Fonts](https://github.com/Wetxius/ShestakUI_Profile/wiki/Font)
 * [Positions](https://github.com/Wetxius/ShestakUI_Profile/wiki/Positions)
-# Modules
+## Modules
 * [UnitFrames](https://github.com/Wetxius/ShestakUI_Profile/wiki/UnitFrames)
 * [Nameplates](https://github.com/Wetxius/ShestakUI_Profile/wiki/Nameplates)
 * [Action bars](https://github.com/Wetxius/ShestakUI_Profile/wiki/Action-bar)
