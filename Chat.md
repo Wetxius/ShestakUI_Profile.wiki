@@ -30,7 +30,7 @@ frame:SetScript("OnEvent", function()
     end)
 end)
 ```
-#### Auto height of chat bar buttons
+#### Auto height of chat bar buttons [(Screenshot)](https://user-images.githubusercontent.com/1249672/236501609-c981fb99-e33b-4291-8f6a-eadf2e9a1316.png)
 ```lua
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
