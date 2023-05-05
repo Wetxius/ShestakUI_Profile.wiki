@@ -30,3 +30,19 @@ frame:SetScript("OnEvent", function()
     end)
 end)
 ```
+#### Auto height of chat bar buttons
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function()
+	local num = C.chat.height > 131 and 7 or 6
+	local height = num == 7 and C.chat.height - 20 or C.chat.height - 16
+	for i = 1, num do
+		local b = _G["ChatBarButton"..i]
+		if b then
+			local h = height / num
+			b:SetHeight(h)
+		end
+	end
+end)
+```
