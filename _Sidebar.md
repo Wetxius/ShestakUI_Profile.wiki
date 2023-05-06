@@ -4,6 +4,7 @@
 * [Positions](https://github.com/Wetxius/ShestakUI_Profile/wiki/Positions)
 ## Modules
 * [UnitFrames](https://github.com/Wetxius/ShestakUI_Profile/wiki/UnitFrames)
+* [RaidFrames](https://github.com/Wetxius/ShestakUI_Profile/wiki/RaidFrames)
 * [Nameplates](https://github.com/Wetxius/ShestakUI_Profile/wiki/Nameplates)
 * [Action bars](https://github.com/Wetxius/ShestakUI_Profile/wiki/Action-bar)
 * [Filger](https://github.com/Wetxius/ShestakUI_Profile/wiki/Filger)
