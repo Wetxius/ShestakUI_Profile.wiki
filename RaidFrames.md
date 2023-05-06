@@ -32,3 +32,22 @@ T.PostCreateHealRaidFrames = function(self, unit)
 end
 ```
 </details>
+
+#### Change raid layout depend of class. 
+
+<details>
+I set Heal layout for paladin and DPS for others classes here, you can edit with your preferences.
+
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("VARIABLES_LOADED")
+frame:SetScript("OnEvent", function()
+	ShestakUISettings = ShestakUISettings or {}
+	if T.class == "PALADIN" then
+		ShestakUISettings.RaidLayout = "HEAL"
+	else
+		ShestakUISettings.RaidLayout = "DPS"
+	end
+end)
+```  
+</details>
