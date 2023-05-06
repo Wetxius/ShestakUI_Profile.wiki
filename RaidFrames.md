@@ -136,3 +136,73 @@ frame:SetScript("OnEvent", function()
 end)
 ```
 </details>
+
+#### Button to hide raid frames in DPS layout (top left mouseover)
+<details>
+
+```lua
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function()
+	local show = false
+	SlashCmdList.HideRaidMODE = function()
+		if show == false then
+			if oUF_RaidDPS1 then
+				for i = 1, C.raidframe.raid_groups do
+					_G["oUF_RaidDPS"..i]:SetAlpha(0)
+				end
+				if oUF_MainTank then
+					oUF_MainTank:SetAlpha(0)
+				end
+			end
+			show = true
+		else
+			if oUF_RaidDPS1 then
+				for i = 1, C.raidframe.raid_groups do
+					_G["oUF_RaidDPS"..i]:SetAlpha(1)
+				end
+				if oUF_MainTank then
+					oUF_MainTank:SetAlpha(1)
+				end
+			end
+			show = false
+		end
+
+	end
+	SLASH_HIDERAIDMODE1 = "/hideraid"
+
+	local HideRaid = CreateFrame("Button", "HideRaidMode", UIParent)
+	HideRaid:SetTemplate("ClassColor")
+	HideRaid:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 0, 0)
+	HideRaid:SetSize(19, 19)
+	HideRaid:SetAlpha(0)
+	HideRaid:Hide()
+
+	HideRaid.t = HideRaid:CreateTexture(nil, "OVERLAY")
+	HideRaid.t:SetTexture("Interface\\Icons\\inv_misc_spyglass_03")
+	HideRaid.t:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+	HideRaid.t:SetPoint("TOPLEFT", HideRaid, 2, -2)
+	HideRaid.t:SetPoint("BOTTOMRIGHT", HideRaid, -2, 2)
+
+	HideRaid:SetScript("OnClick", function()
+		if oUF_RaidDPS1 and oUF_RaidDPS1:IsShown() then
+			SlashCmdList.HideRaidMODE()
+		end
+	end)
+
+	HideRaid:SetScript("OnEnter", function()
+		if oUF_RaidDPS1 and oUF_RaidDPS1:IsShown() then
+			HideRaid:FadeIn()
+		end
+	end)
+
+	HideRaid:SetScript("OnLeave", function()
+		HideRaid:FadeOut()
+	end)
+
+	if C.unitframe.enable == true and C.raidframe.layout == "DPS" then
+		HideRaid:Show()
+	end
+end)
+```
+</details>
