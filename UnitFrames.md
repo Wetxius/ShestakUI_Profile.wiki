@@ -212,20 +212,6 @@ end
 ```
 </details>
 
-#### Hide focus cast icon
-<details>
-
-```lua
-local oldfunction = T.PostCreateUnitFrames or function() end
-T.PostCreateUnitFrames = function(self, unit)
-    if unit == "focus" then
-        self.Castbar.Button:SetAlpha(0)
-    end
-    oldfunction(self, unit)
-end
-```
-</details>
-
 #### Show drinking as raid buff [(Screenshot)](https://user-images.githubusercontent.com/1249672/209460671-04887c13-c095-4097-aaa5-50bb8f23f911.png)
 <details>
 
@@ -303,6 +289,7 @@ end
 <details>
 
 ```lua
+-- For Heal layout
 local oldfunction = T.PostCreateHealRaidFrames or function() end
 T.PostCreateHealRaidFrames = function(self, unit)
 	local suffix = self:GetAttribute("unitsuffix")
@@ -329,6 +316,61 @@ T.PostCreateHealRaidFrames = function(self, unit)
 		end)
 	end
 	oldfunction(self, unit)
+end
+```
+```lua
+-- For DPS layout
+local oldfunction = T.PostCreateDPSRaidFrames or function() end
+T.PostCreateDPSRaidFrames = function(self, unit)
+	local party_height = C.raidframe.dps_party_height + T.extraHeight
+	local party_power_height = C.raidframe.dps_party_power_height + C.unitframe.extra_power_height
+	local raid_height = C.raidframe.dps_raid_height
+	local raid_power_height = C.raidframe.dps_raid_power_height
+
+	local suffix = self:GetAttribute("unitsuffix")
+	if not (suffix == "pet" or (suffix == "target" and unit ~= "tank")) then
+		local frame = CreateFrame("Frame")
+		frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+		frame:RegisterEvent("GROUP_ROSTER_UPDATE")
+		frame:SetScript("OnEvent", function()
+			local role = UnitGroupRolesAssigned(self.unit)
+			if role == "HEALER" then
+				self.Power:SetAlpha(1)
+				if unit == "party" then
+					self.Health:SetHeight(party_height - party_power_height - (party_power_height > 0 and 1 or 0))
+				else
+					self.Health:SetHeight(raid_height - raid_power_height - (raid_power_height > 0 and 1 or 0))
+				end
+			else
+				self.Power:SetAlpha(0)
+				if unit == "party" then
+					self.Health:SetHeight(party_height)
+				else
+					self.Health:SetHeight(raid_height)
+				end
+			end
+		end)
+	end
+	oldfunction(self, unit)
+end
+```
+</details>
+
+
+
+##### _Outdated_
+<details>
+
+#### Hide focus cast icon
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    if unit == "focus" then
+        self.Castbar.Button:SetAlpha(0)
+    end
+    oldfunction(self, unit)
 end
 ```
 </details>
@@ -365,4 +407,5 @@ T.PostCreateUnitFrames = function(self, unit)
     oldfunction(self, unit)
 end
 ```
+</details>
 </details>
