@@ -23,3 +23,13 @@ Use your font path
 ```lua
 UNIT_NAME_FONT = [[Interface\AddOns\Media_ShestakUI\Media\Fonts\Pepsi.otf]]
 ```
+
+#### Replace class color names with white
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	T.oUF.Tags.Methods["GetNameColor"] = function(unit) end
+	T.oUF.Tags.Methods["NameplateNameColor"] = function(unit) end
+	oldfunction(self, unit)
+end
+```
