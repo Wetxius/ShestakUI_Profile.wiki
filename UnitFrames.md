@@ -147,13 +147,17 @@ end
 ```lua
 local oldfunction = T.PostCreateUnitFrames or function() end
 T.PostCreateUnitFrames = function(self, unit)
-    if unit == "player" then
-        self.Debuffs:ClearAllPoints()
-        self.Debuffs:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -21, -41)
-        self.Debuffs.SetPoint = T.dummy
-        self.Debuffs:SetHeight(60)
-    end
-    oldfunction(self, unit)
+	if unit == "player" then
+		self.Debuffs["growth-y"] = "DOWN"
+		self.Debuffs.initialAnchor = "TOPRIGHT"
+		self.Debuffs.size = T.Scale(C.aura.player_buff_size)
+		C_Timer.After(0.25, function()
+			self.Debuffs:ClearAllPoints()
+			self.Debuffs:SetPoint("TOPRIGHT", BuffsAnchor, "BOTTOMRIGHT", 0, -3)
+			self.Debuffs.SetPoint = T.dummy
+		end)
+	end
+	oldfunction(self, unit)
 end
 ```
 </details>
