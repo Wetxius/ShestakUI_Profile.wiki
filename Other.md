@@ -44,3 +44,11 @@ frame:SetScript("OnEvent", function()
     end
 end)
 ```
+#### Change datatext coords style as x.xx, y.yy
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+    LPSTAT_CONFIG.Coords.fmt = "%.2f,%.2f"
+    oldfunction(self, unit)
+end
+```
