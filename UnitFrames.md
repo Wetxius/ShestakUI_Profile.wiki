@@ -221,6 +221,65 @@ end
 ```
 </details>
 
+#### Short health and power for target and player without %
+<details>
+
+```lua
+local oldfunction = T.PostCreateUnitFrames or function() end
+T.PostCreateUnitFrames = function(self, unit)
+	hooksecurefunc(self.Health, "PostUpdate", function(health, unit, min, max)
+		if unit ~= "player" and unit ~= "target" then return end
+		if min ~= max then
+			if not C.unitframe.show_total_value then
+				if C.unitframe.color_value == true then
+					health.value:SetFormattedText("%s", T.ShortValue(min))
+					local r, g, b = T.oUF:ColorGradient(min, max, 0.69, 0.31, 0.31, 0.65, 0.63, 0.35, 0.33, 0.59, 0.33)
+					health.value:SetTextColor(r, g, b)
+				else
+					health.value:SetFormattedText("%s", T.ShortValue(min))
+					health.value:SetTextColor(1, 1, 1)
+				end
+			end
+		else
+			if C.unitframe.color_value == true then
+				health.value:SetText(T.ShortValue(max))
+				health.value:SetTextColor(0.33, 0.59, 0.33)
+			else
+				health.value:SetText(T.ShortValue(max))
+				health.value:SetTextColor(1, 1, 1)
+			end
+		end
+	end)
+
+	hooksecurefunc(self.Power, "PostUpdate", function(power, unit, cur, _, max)
+		if unit ~= "player" and unit ~= "target" then return end
+		local pType, pToken = UnitPowerType(unit)
+		if cur ~= max then
+			if pType == 0 and pToken ~= "POWER_TYPE_DINO_SONIC" then
+				if not C.unitframe.show_total_value then
+					if C.unitframe.color_value == true then
+						power.value:SetFormattedText("%s", T.ShortValue(max - (max - cur)))
+					else
+						power.value:SetFormattedText("%s", T.ShortValue(max - (max - cur)))
+						power.value:SetTextColor(1, 1, 1)
+					end
+				end
+			end
+		else
+			if C.unitframe.color_value == true then
+				power.value:SetText(T.ShortValue(cur))
+			else
+				power.value:SetText(T.ShortValue(cur))
+				power.value:SetTextColor(1, 1, 1)
+			end
+		end
+	end)
+
+	oldfunction(self, unit)
+end
+```
+</details>
+
 ##### _Outdated_
 <details>
 
