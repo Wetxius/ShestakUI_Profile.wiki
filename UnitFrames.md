@@ -1,4 +1,4 @@
-#### Horizontal Experience and Reputation bars [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/761222135200088094/WoWScrnShot_100120_164143.jpg)
+#### Horizontal Experience and Reputation bars [(Screenshot)](https://cdn.discordapp.com/attachments/593461999569207296/761222135200088094/WoWScrnShot_100120_164143.jpg?ex=68ac68db&is=68ab175b&hm=5bf16263b38d334dfe0c604d02d369a733afced5100649e678cbc184a493d2fc)
 <details>
 
 ```lua
