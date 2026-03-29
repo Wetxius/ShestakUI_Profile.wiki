@@ -12,7 +12,32 @@ T.PostCreateNameplates = function(self, unit)
     oldfunction(self, unit)
 end
 ```
-Second variant to show red color of casting on you
+
+Second variant apply class color
+<details>
+
+```lua
+C.nameplate.show_castbar_name = true
+local oldfunction = T.PostCreateNameplates or function() end
+T.PostCreateNameplates = function(self, unit)
+	hooksecurefunc(self.Castbar, "PostCastStart", function(Castbar, unit)
+		local target = UnitName(unit.."target")
+		if target then
+			Castbar.Text:SetText("> "..target)
+
+			local _, class = UnitClass(unit.."target")
+			local color = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
+			if color then
+				Castbar.Text:SetTextColor(color.r, color.g, color.b)
+			end
+		end
+	end)
+	oldfunction(self, unit)
+end
+```
+</details>
+
+Third variant to show red color of casting on you
 <details>
 
 ```lua
