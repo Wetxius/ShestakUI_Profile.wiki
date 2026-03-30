@@ -29,6 +29,8 @@ T.PostCreateNameplates = function(self, unit)
 			local color = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
 			if color then
 				Castbar.Text:SetTextColor(color.r, color.g, color.b)
+			else
+				Castbar.Text:SetTextColor(1, 1, 1)
 			end
 		end
 	end)
