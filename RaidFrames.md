@@ -3,7 +3,7 @@
 
 ```lua
 local function UpdateSelectedBorder(self)
-	if UnitIsUnit(self.unit, "target") then
+	if T.unitIsUnit(self.__unit, "target") then
 		self.Glow:Show()
 	else
 		self.Glow:Hide()
